@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "is_isbn"
+dynamic = ["version"]
+description = "Checks if the provided string is valid ISBN."
+readme = "README.rst"
+license = "MIT"
+license-files = ["LICENSE", "AUTHORS.rst"]
+authors = [{ name = "Ia Khimshiashvili", email = "i.khimsh@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["is_isbn", "isbn"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/khimsh/is_isbn"
+Documentation = "https://is-isbn.readthedocs.io"
+Changelog = "https://github.com/khimsh/is_isbn/blob/master/HISTORY.rst"
+
+[tool.setuptools]
+packages = ["is_isbn"]
+
+[tool.setuptools.dynamic]
+version = { attr = "is_isbn.__version__" }

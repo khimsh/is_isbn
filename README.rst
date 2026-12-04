@@ -6,8 +6,8 @@ Is ISBN
 .. image:: https://img.shields.io/pypi/v/is_isbn.svg
         :target: https://pypi.python.org/pypi/is_isbn
 
-.. image:: https://img.shields.io/travis/khimsh/is_isbn.svg
-        :target: https://travis-ci.org/khimsh/is_isbn
+.. image:: https://github.com/khimsh/is_isbn/actions/workflows/test.yml/badge.svg
+        :target: https://github.com/khimsh/is_isbn/actions/workflows/test.yml
 
 .. image:: https://readthedocs.org/projects/is-isbn/badge/?version=latest
         :target: https://is-isbn.readthedocs.io/en/latest/?badge=latest

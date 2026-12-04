@@ -66,9 +66,10 @@ Ready to contribute? Here's how to set up `is_isbn` for local development.
 
 3. Install your local copy into a virtualenv. Assuming you have virtualenvwrapper installed, this is how you set up your fork for local development::
 
-    $ mkvirtualenv is_isbn
     $ cd is_isbn/
-    $ python setup.py develop
+    $ python -m venv .venv
+    $ source .venv/bin/activate
+    $ python -m pip install -e . -r requirements_dev.txt
 
 4. Create a branch for local development::
 
@@ -80,10 +81,10 @@ Ready to contribute? Here's how to set up `is_isbn` for local development.
    tests, including testing other Python versions with tox::
 
     $ flake8 is_isbn tests
-    $ python setup.py test or py.test
+    $ python -m unittest
     $ tox
 
-   To get flake8 and tox, just pip install them into your virtualenv.
+   flake8 and tox are installed from requirements_dev.txt.
 
 6. Commit your changes and push your branch to GitHub::
 
@@ -102,8 +103,8 @@ Before you submit a pull request, check that it meets these guidelines:
 2. If the pull request adds functionality, the docs should be updated. Put
    your new functionality into a function with a docstring, and add the
    feature to the list in README.rst.
-3. The pull request should work for Python 3.4, 3.5, 3.6, 3.7 and for PyPy. Check
-   https://travis-ci.org/khimsh/is_isbn/pull_requests
+3. The pull request should work for Python 3.10 through 3.14. Check
+   https://github.com/khimsh/is_isbn/actions
    and make sure that the tests pass for all supported Python versions.
 
 Tips
@@ -121,8 +122,12 @@ A reminder for the maintainers on how to deploy.
 Make sure all your changes are committed (including an entry in HISTORY.rst).
 Then run::
 
-$ bumpversion patch # possible: major / minor / patch
-$ git push
-$ git push --tags
+1. Update ``__version__`` in ``is_isbn/__init__.py``.
+2. Commit, tag and push::
 
-Travis will then deploy to PyPI if tests pass.
+    $ git commit -am "Release X.Y.Z"
+    $ git tag vX.Y.Z
+    $ git push && git push --tags
+
+The "Publish to PyPI" GitHub Actions workflow builds the package and uploads
+it to PyPI using trusted publishing.

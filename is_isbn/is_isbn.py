@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
 
 """Main module."""
+
+
 def is_isbn(isbn: str) -> bool:
     '''
     Check if a given ISBN is valid.
 
     Input type is str.
-    In other cases the function will attempt to convert provided argument to a str.
+    In other cases the function will attempt to convert provided argument
+    to a str.
     In case of an error the return value will be False.
 
     Returns either True or False depending on the result.
@@ -16,7 +19,7 @@ def is_isbn(isbn: str) -> bool:
     if not isinstance(isbn, str):
         try:
             isbn = str(isbn)
-        except:
+        except Exception:
             return False
 
     # Clean the test string of any delimiters, typos or spaces if they exist.
