@@ -2,15 +2,8 @@
 History
 =======
 
-0.2.0 (unreleased)
+0.3.0 (2026-12-05)
 ------------------
-
-* Require Python 3.10 or newer; tested on 3.10 to 3.14.
-* Move packaging from setup.py/setup.cfg to pyproject.toml.
-* Replace Travis CI with GitHub Actions, publishing to PyPI via trusted publishing.
-* Update development dependencies.
-
-Validation changes:
 
 * Accept ISBN-10s whose check digit is ``X`` (for example ``0-8044-2957-X``);
   they were always rejected before.
@@ -25,6 +18,14 @@ Validation changes:
 * Allow an ``ISBN`` label in front of the number, such as ``ISBN 0306406152``,
   ``ISBN: 978-0-306-40615-7`` or ``ISBN-13: 978-0-306-40615-7``. When the label
   gives a length, the number must have that length.
+
+0.2.0 (2026-12-04)
+------------------
+
+* Require Python 3.10 or newer; tested on 3.10 to 3.14.
+* Move packaging from setup.py/setup.cfg to pyproject.toml.
+* Replace Travis CI with GitHub Actions, publishing to PyPI via trusted publishing.
+* Update development dependencies.
 
 0.1.0 (2019-08-30)
 ------------------

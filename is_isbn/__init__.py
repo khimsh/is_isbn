@@ -4,4 +4,4 @@
 
 __author__ = """Ia Khimshiashvili"""
 __email__ = 'i.khimsh@gmail.com'
-__version__ = '0.2.0'
+__version__ = '0.3.0'
