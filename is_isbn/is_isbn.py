@@ -2,10 +2,24 @@
 
 """Main module."""
 
+import re
+
+# Optional label in front of the number: "ISBN", "ISBN:", "ISBN-10:",
+# "ISBN-13 " and so on. The 10 or 13 must be followed by a colon or a
+# space, so it can't be confused with the start of the number.
+_LABEL = re.compile(r"ISBN(?:-(10|13)(?=[:\s]))?:?\s*")
+_ISBN_10 = re.compile(r"[0-9]{9}[0-9X]")
+_ISBN_13 = re.compile(r"[0-9]{13}")
+
 
 def is_isbn(isbn: str) -> bool:
-    '''
+    """
     Check if a given ISBN is valid.
+
+    Accepts ISBN-10 (the last character may be X) and ISBN-13 (starting
+    with 978 or 979). Hyphens and spaces may separate the digits, and an
+    optional "ISBN", "ISBN:", "ISBN-10:" or "ISBN-13:" label may come
+    first. Any other character makes the ISBN invalid.
 
     Input type is str.
     In other cases the function will attempt to convert provided argument
@@ -13,7 +27,7 @@ def is_isbn(isbn: str) -> bool:
     In case of an error the return value will be False.
 
     Returns either True or False depending on the result.
-    '''
+    """
 
     # Test ISBN must be provided as a string
     if not isinstance(isbn, str):
@@ -22,34 +36,40 @@ def is_isbn(isbn: str) -> bool:
         except Exception:
             return False
 
-    # Clean the test string of any delimiters, typos or spaces if they exist.
-    isbn = ''.join(filter(lambda x: x.isdigit(), isbn))
+    isbn = isbn.strip().upper()
 
-    # ISBN must be either 10 or 13 characters long
-    if len(isbn) != 10 and len(isbn) != 13:
-        return False
+    # Remove an "ISBN" label, remembering whether it named a length.
+    label_length = None
+    label = _LABEL.match(isbn)
+    if label:
+        label_length = label.group(1)
+        isbn = isbn[label.end():]
 
-    if len(isbn) == 10:
+    # Hyphens and spaces are the only allowed separators; any other
+    # character makes the ISBN invalid.
+    isbn = isbn.replace("-", "").replace(" ", "")
+
+    if _ISBN_10.fullmatch(isbn) and label_length in (None, "10"):
         return check_isbn_10(isbn)
 
-    elif len(isbn) == 13:
+    if _ISBN_13.fullmatch(isbn) and label_length in (None, "13"):
         return check_isbn_13(isbn)
+
+    return False
 
 
 def check_isbn_10(isbn: str) -> bool:
-    sum = 0
-    for index, value in enumerate(isbn[::-1]):
-        sum = sum + (index + 1) * int(value)
-
-    return True if sum % 11 == 0 else False
+    if "X" in isbn[:-1]:
+        return False
+    total = sum(
+        (10 - i) * (10 if c == "X" else int(c)) for i, c in enumerate(isbn)
+    )
+    return total % 11 == 0
 
 
 def check_isbn_13(isbn: str) -> bool:
-    sum = 0
-    for index, value in enumerate(isbn[::-1]):
-        if (index + 1) % 2 == 0:
-            sum = sum + int(value) * 3
-        else:
-            sum = sum + int(value)
+    if not isbn.startswith(("978", "979")):
+        return False
 
-    return True if sum % 10 == 0 else False
+    total = sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(isbn))
+    return total % 10 == 0
